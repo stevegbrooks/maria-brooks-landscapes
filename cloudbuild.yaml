@@ -1,4 +1,12 @@
 steps:
-    - name: gcr.io/cloud-builders/gsutil
-      args: ["-m", "rsync", "-r", "-c", "-d", ".", "gs://www.mariabrookslandscapes.com"]
-
+  - name: node:22
+    entrypoint: npx
+    args:
+      - --yes
+      - firebase-tools@15.23.0
+      - deploy
+      - --only
+      - hosting
+      - --project
+      - glass-radar-273108
+      - --non-interactive
